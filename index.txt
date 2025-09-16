@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOTUL润滑油市场及销售分析</title>
+    <style type="text/css">
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', 'Microsoft YaHei', sans-serif; } 
+        body { background-color: #f5f5f5; color: #333; line-height: 1.6; } 
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; } 
+        header { background-color: #ED1c24; color: white; padding: 30px 20px; text-align: center; margin-bottom: 30px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); } 
+        h1 { font-size: 2.5rem; margin-bottom: 10px; } 
+        .subtitle { font-size: 1.2rem; opacity: 0.9; } 
+        
+        /* 导航栏样式 - 优化版 */
+        .nav-tabs { display: flex; flex-wrap: wrap; list-style: none; border-bottom: 2px solid #e0e0e0; margin-bottom: 30px; }
+        .nav-item { margin-right: 5px; position: relative; }
+        
+        /* 导航链接基础样式 */
+        .nav-link { 
+            display: block; 
+            padding: 12px 20px; 
+            color: #555; 
+            text-decoration: none; 
+            border: 1px solid transparent; 
+            border-radius: 5px 5px 0 0; 
+            transition: all 0.3s ease; 
+            font-weight: 500; 
+        }
+        
+        /* 鼠标悬停样式 - 仅在悬停时显示红线 */
+        .nav-item:hover .nav-link {
+            background-color: #f9f9f9;
+            color: #ED1c24;
+            border-color: #e0e0e0 #e0e0e0 transparent;
+            border-bottom: 3px solid #ED1c24; /* 悬停时显示红线 */
+        }
+        
+        /* 下拉菜单样式 */
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            z-index: 1000;
+            min-width: 200px;
+            padding: 5px 0;
+            margin: 2px 0 0;
+            font-size: 14px;
+            text-align: left;
+            list-style: none;
+            background-color: #fff;
+            border: 1px solid rgba(0,0,0,.15);
+            border-radius: 4px;
+            box-shadow: 0 6px 12px rgba(0,0,0,.175);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+        }
+        
+        /* 悬停时显示下拉菜单 */
+        .nav-item.dropdown:hover .dropdown-menu {
+            display: block;
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .dropdown-item { 
+            display: block; 
+            width: 100%; 
+            padding: 8px 16px; 
+            clear: both; 
+            font-weight: 400; 
+            color: #333; 
+            text-align: inherit; 
+            white-space: nowrap; 
+            background: 0 0; 
+            border: 0; 
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        
+        .dropdown-item:hover, .dropdown-item:focus { 
+            color: #ED1c24; 
+            text-decoration: none; 
+            background-color: #f8f9fa; 
+        }
+        
+        .dropdown-toggle::after { 
+            display: inline-block; 
+            width: 0; 
+            height: 0; 
+            margin-left: .255em; 
+            vertical-align: .255em; 
+            content: ""; 
+            border-top: .3em solid; 
+            border-right: .3em solid transparent; 
+            border-bottom: 0; 
+            border-left: .3em solid transparent; 
+        }
+        
+        /* 图表容器样式 */
+        .chart-container { background: white; border-radius: 8px; padding: 20px; margin-bottom: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); transition: transform 0.3s ease; display: none; } 
+        .chart-container.active { display: block; } 
+        .chart-title { color: #ED1c24; margin-bottom: 15px; font-size: 1.4rem; border-left: 4px solid #ED1c24; padding-left: 10px; } 
+        .chart-description { margin-bottom: 15px; color: #666; font-size: 0.95rem; } 
+        .chart-wrapper { width: 100%; overflow: hidden; position: relative; } 
+        iframe { border: none; width: 100%; display: block; min-height: 400px; } 
+        footer { text-align: center; margin-top: 50px; padding: 20px; color: #777; font-size: 0.9rem; border-top: 1px solid #eee; } 
+        
+        /* 移动端汉堡菜单样式 */
+        .mobile-menu-toggle {
+            display: none;
+            background: #ED1c24;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+        
+        .mobile-menu-toggle:hover {
+            background: #c41e3a;
+        }
+        
+        /* 响应式样式 */
+        @media (max-width: 768px) { 
+            .container { padding: 10px; }
+            header { padding: 20px 15px; margin-bottom: 20px; }
+            h1 { font-size: 1.8rem; } 
+            .subtitle { font-size: 1rem; }
+            
+            /* 显示移动端菜单按钮 */
+            .mobile-menu-toggle { display: block; }
+            
+            /* 隐藏导航栏，通过JavaScript控制显示 */
+            .nav-tabs { 
+                display: none;
+                flex-direction: column; 
+                border-bottom: none; 
+                background: white;
+                border-radius: 8px;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+                padding: 10px;
+                margin-bottom: 20px;
+            } 
+            
+            .nav-tabs.show { display: flex; }
+            
+            .nav-item { 
+                margin-right: 0; 
+                margin-bottom: 10px; 
+                width: 100%; 
+                border-bottom: 1px solid #f0f0f0;
+                padding-bottom: 10px;
+            } 
+            
+            .nav-item:last-child { border-bottom: none; margin-bottom: 0; }
+            
+            .nav-link { 
+                border-radius: 5px; 
+                border: 1px solid #e0e0e0; 
+                padding: 15px;
+                font-size: 16px;
+                background: #f8f9fa;
+            } 
+            
+            .nav-link:hover {
+                background: #ED1c24;
+                color: white;
+                border-color: #ED1c24;
+            }
+            
+            .dropdown-menu { 
+                position: static; 
+                float: none; 
+                width: 100%; 
+                margin-top: 10px;
+                box-shadow: none;
+                border: none;
+                background: #f8f9fa;
+                border-radius: 5px;
+                padding: 10px;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                display: block;
+            }
+            
+            .dropdown-item {
+                padding: 12px 15px;
+                border-radius: 3px;
+                margin-bottom: 5px;
+                background: white;
+                border: 1px solid #e0e0e0;
+            }
+            
+            .dropdown-item:hover {
+                background: #ED1c24;
+                color: white;
+            }
+            
+            /* 图表容器移动端优化 */
+            .chart-container { 
+                padding: 15px; 
+                margin-bottom: 20px;
+            }
+            
+            .chart-title { 
+                font-size: 1.2rem; 
+                margin-bottom: 10px;
+            }
+            
+            .chart-description { 
+                font-size: 0.9rem; 
+                margin-bottom: 15px;
+            }
+            
+            /* iframe移动端适配 */
+            iframe { 
+                min-height: 300px; 
+                width: 100%;
+                max-width: 100%;
+            }
+            
+            /* 页脚移动端优化 */
+            footer { 
+                margin-top: 30px; 
+                padding: 15px; 
+                font-size: 0.8rem;
+            }
+        }
+        
+        /* 小屏幕设备进一步优化 */
+        @media (max-width: 480px) {
+            .container { padding: 5px; }
+            header { padding: 15px 10px; }
+            h1 { font-size: 1.5rem; }
+            .subtitle { font-size: 0.9rem; }
+            
+            .chart-container { padding: 10px; }
+            .chart-title { font-size: 1.1rem; }
+            .chart-description { font-size: 0.85rem; }
+            
+            .nav-link { padding: 12px; font-size: 15px; }
+            .dropdown-item { padding: 10px 12px; font-size: 14px; }
+        } 
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>MOTUL润滑油市场及销售分析</h1>
+            <p class="subtitle">MOTUL lubricant market and sales analysis</p>
+        </header>
+        
+        <!-- 移动端菜单按钮 -->
+        <button class="mobile-menu-toggle" id="mobileMenuToggle">
+            ☰ 菜单
+        </button>
+        
+        <!-- 导航栏 -->
+        <ul class="nav-tabs" id="mainNav">
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" role="button">
+                    市场概览
+                </a>
+                <div class="dropdown-menu">
+                    <a class="dropdown-item" href="#" data-target="chart1">中国汽车后市场-内燃机汽车数量</a>
+                    <a class="dropdown-item" href="#" data-target="chart2">中国摩托车市场-内燃机汽车数量</a>
+                </div>
+            </li>
+            
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" role="button">
+                    业务区域
+                </a>
+                <div class="dropdown-menu">
+                    <a class="dropdown-item" href="#" data-target="chart3">2025年中国汽车后市场分销售区域</a>
+                    <a class="dropdown-item" href="#" data-target="chart4">2025年中国摩托车市场分销售区域</a>
+                </div>
+            </li>
+            
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" role="button">
+                    经销商管理
+                </a>
+                <div class="dropdown-menu">
+                    <a class="dropdown-item" href="#" data-target="chart5">2025年汽车经销商覆盖区域</a>
+                    <a class="dropdown-item" href="#" data-target="chart6">2025年摩托车经销商覆盖区域</a>
+                    <a class="dropdown-item" href="#" data-target="chart9">2025年新经销商开发</a>
+                    <a class="dropdown-item" href="#" data-target="chart10">2025 PCMO 合约经销商</a>
+                    <a class="dropdown-item" href="#" data-target="chart11">2025 MCO 合约经销商</a>
+                </div>
+            </li>
+   
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" role="button">
+                    渠道管理
+                </a>
+                <div class="dropdown-menu">
+                    <a class="dropdown-item" href="#" data-target="chart12">MOTUL中国汽车维修门店渗透</a>
+                </div>
+            </li>
+
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" role="button">
+                    业务跟踪
+                </a>
+                <div class="dropdown-menu">
+                    <a class="dropdown-item" href="#" data-target="chart7">2025年MOTUL PCMO销售量</a>
+                    <a class="dropdown-item" href="#" data-target="chart8">2025年MOTUL MCO销售量</a>
+                    <a class="dropdown-item" href="#" data-target="chart13">历年汽车润滑油销售趋势</a>
+                    <a class="dropdown-item" href="#" data-target="chart14">每日订单跟踪</a>
+                </div>
+            </li>
+
+        </ul>
+        
+        <!-- 图表容器 -->
+        <div id="chart1" class="chart-container active">
+            <h2 class="chart-title">中国汽车后市场-内燃机汽车数量</h2>
+            <p class="chart-description">展示中国各地区内燃机汽车保有量分布情况，反映MOTUL润滑油潜在市场规模。</p>
+            <div class="chart-wrapper">
+<iframe title="China CARPARC - ICE" aria-label="等值区域线图" id="datawrapper-chart-VFNki" src="https://datawrapper.dwcdn.net/VFNki/3/" scrolling="no" frameborder="0" style="border: none;" width="1100" height="932" data-external="1"></iframe>
+            </div>
+        </div>
+        
+        <div id="chart2" class="chart-container">
+            <h2 class="chart-title">中国摩托车市场-内燃机汽车数量</h2>
+            <p class="chart-description">展示中国各地区内燃机摩托车保有量分布情况，反映MOTUL润滑油潜在市场规模。</p>
+            <div class="chart-wrapper">
+                <iframe title="China MOTOCYCLE PARC - ICE" aria-label="等值区域线图" id="datawrapper-chart-PZ8Ag" src="https://datawrapper.dwcdn.net/PZ8Ag/1/" scrolling="no" frameborder="0" style="border: none;" width="1100" height="936" data-external="1"></iframe>
+            </div>
+        </div>
+        
+        <div id="chart3" class="chart-container">
+            <h2 class="chart-title">2025年中国汽车后市场分销售区域</h2>
+            <p class="chart-description">展示中国业务区域分布情况，反映MOTUL润滑油潜在市场规模。</p>
+            <div class="chart-wrapper">
+                <iframe title="China MOTUL PCMO in 2025 (by region)" aria-label="等值区域线图" id="datawrapper-chart-4EpI0" src="https://datawrapper.dwcdn.net/4EpI0/4/" scrolling="no" frameborder="0" style="border: none;" width="1100" height="908" data-external="1"></iframe>
+            </div>
+        </div>
+        
+        <div id="chart4" class="chart-container">
+            <h2 class="chart-title">2025年中国摩托车市场分销售区域</h2>
+            <p class="chart-description">展示中国业务区域分布情况，反映MOTUL润滑油潜在市场规模。</p>
+            <div class="chart-wrapper">
+                <iframe title="China MOTUL MCO in 2025 (by region)" aria-label="等值区域线图" id="datawrapper-chart-pnSi8" src="https://datawrapper.dwcdn.net/pnSi8/2/" scrolling="no" frameborder="0" style="border: none;" width="1100" height="908" data-external="1"></iframe>
+            </div>
+        </div>
+        
+        <div id="chart5" class="chart-container">
+            <h2 class="chart-title">2025年汽车经销商覆盖区域</h2>
+            <p class="chart-description">展示汽车经销商业务覆盖情况。</p>
+            <div class="chart-wrapper">
+                <iframe title="25 PCMO DT" aria-label="等值区域线图" id="datawrapper-chart-U1JFv" src="https://datawrapper.dwcdn.net/U1JFv/1/" scrolling="no" frameborder="0" style="border: none;" width="600" height="788" data-external="1"></iframe>
+            </div>
+        </div>
+        
+        <div id="chart6" class="chart-container">
+            <h2 class="chart-title">2025年摩托车经销商覆盖区域</h2>
+            <p class="chart-description">展示摩托车经销商业务覆盖情况。</p>
+            <div class="chart-wrapper">
+                <iframe title="25 MCO DT" aria-label="等值区域线图" id="datawrapper-chart-NOlVb" src="https://datawrapper.dwcdn.net/NOlVb/1/" scrolling="no" frameborder="0" style="border: none;" width="600" height="788" data-external="1"></iframe>
+            </div>
+        </div>
+        
+        <div id="chart7" class="chart-container">
+            <h2 class="chart-title">2025年MOTUL PCMO销售量</h2>
+            <p class="chart-description">预计2025年MOTUL乘用车机油(PCMO)在各地区的销售量分布。</p>
+            <div class="chart-wrapper">
+                <iframe title="China MOTUL PCMO volume in 2025" aria-label="等值区域线图" id="datawrapper-chart-nYD5z" src="https://datawrapper.dwcdn.net/nYD5z/1/" scrolling="no" frameborder="0" style="border: none;" width="1100" height="952" data-external="1"></iframe>
+            </div>
+        </div>
+        
+        <div id="chart8" class="chart-container">
+            <h2 class="chart-title">2025年MOTUL MCO销售量</h2>
+            <p class="chart-description">预计2025年MOTUL摩托车机油(MCO)在各地区的销售量分布。</p>
+            <div class="chart-wrapper">
+                <iframe title="China MOTUL MCO volume in 2025" aria-label="等值区域线图" id="datawrapper-chart-luSNr" src="https://datawrapper.dwcdn.net/luSNr/1/" scrolling="no" frameborder="0" style="border: none;" width="1100" height="952" data-external="1"></iframe>
+            </div>
+        </div>
+        
+        <div id="chart9" class="chart-container">
+            <h2 class="chart-title">2025年新经销商开发</h2>
+            <p class="chart-description">展示2025年MOTUL开发的新经销商地区分布和数量。</p>
+            <div class="chart-wrapper">
+                <iframe title="DT 25 &amp;amp; Before" aria-label="符号图" id="datawrapper-chart-lZIVm" src="https://datawrapper.dwcdn.net/lZIVm/1/" scrolling="no" frameborder="0" style="border: none;" width="600" height="684" data-external="1"></iframe>
+            </div>
+        </div>
+        
+        <div id="chart10" class="chart-container">
+            <h2 class="chart-title">2025 PCMO 合约经销商</h2>
+            <p class="chart-description">展示2
+(Content truncated due to size limit. Use page ranges or line ranges to read remaining content)
